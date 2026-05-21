@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "FOR-REST" - Облік замовлень</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">FOR-REST</div>
+    <nav id="main-nav">
+        <button class="nav-btn active" data-target="menu-section">Меню</button>
+        <button class="nav-btn" data-target="cart-section">Кошик <span id="cart-count">0</span></button>
+    </nav>
+    <div id="clock">--:--:--</div>
+</header>
+
+<main>
+    <section id="menu-section" class="page-section active">
+        <h2>Меню</h2>
+
+        <div class="controls-wrapper">
+            <div class="search-container">
+                <img src="img/search-icon.png" alt="Пошук" class="search-icon">
+                <input type="text" id="search-input" placeholder="Пошук страв за назвою...">
+            </div>
+
+            <div class="category-widget" id="category-widget">
+                <button class="cat-btn active" data-category="all">Всі категорії</button>
+                <button class="cat-btn" data-category="main">Основні страви</button>
+                <button class="cat-btn" data-category="pizza">Піца</button>
+                <button class="cat-btn" data-category="soup">Супи</button>
+                <button class="cat-btn" data-category="salad">Салати</button>
+                <button class="cat-btn" data-category="dessert">Десерти</button>
+                <button class="cat-btn" data-category="drink">Напої</button>
+                <button class="cat-btn" data-category="alcohol">Алкоголь</button>
+            </div>
+        </div>
+
+        <div id="dishes-container" class="grid-container"></div>
+    </section>
+
+    <section id="cart-section" class="page-section">
+        <h2>Оформлення замовлення</h2>
+        <div id="cart-container"></div>
+        <div class="stats-block">
+            <h3>Загальна сума: <span id="total-price">0</span> грн</h3>
+        </div>
+
+        <form id="order-form" novalidate>
+            <div class="form-group">
+                <label for="client-name">Ім'я:</label>
+                <input type="text" id="client-name" name="name">
+                <span class="custom-error" id="name-error">Будь ласка, заповніть це поле</span>
+            </div>
+
+            <div class="form-group">
+                <label for="client-phone">Телефон:</label>
+                <div class="phone-wrapper" id="phone-wrapper">
+                    <span class="phone-prefix">+380</span>
+                    <input type="tel" id="client-phone" name="phone">
+                </div>
+                <span class="custom-error" id="phone-error">Будь ласка, заповніть це поле (9 цифр)</span>
+            </div>
+
+            <button type="submit" class="btn-submit">Підтвердити замовлення</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Система обліку замовлень FOR-REST</p>
+    <div id="navigator-info"></div>
+</footer>
+
+<div id="dish-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<div id="notification-container" class="notification-container"></div>
+
+<div class="ai-widget">
+    <button id="ai-toggle-btn" class="ai-toggle-btn">💬</button>
+
+    <div id="ai-chat-window" class="ai-chat-window hidden">
+        <div class="ai-header">
+            ШІ-Офіціант
+            <span id="ai-close-btn" class="ai-close-btn">&times;</span>
+        </div>
+        <div id="ai-messages" class="ai-messages">
+            <div class="ai-msg bot">Привіт! Я віртуальний помічник ресторану FOR-REST. Допомогти підібрати страву з меню?</div>
+        </div>
+        <div class="ai-input-area">
+            <input type="text" id="ai-input" placeholder="Запитайте щось про меню...">
+            <button id="ai-send-btn">➤</button>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
